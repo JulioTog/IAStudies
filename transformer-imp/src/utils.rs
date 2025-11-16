@@ -21,6 +21,8 @@ impl Tensor2D {
         }
     }
 
+    //funcion para generar matrices aleatorias
+    //rand::random::<f32>() genera un numero aleatorio entre 0 y 1
     pub fn new_rand(rows: usize, cols: usize) -> Tensor2D {
         
         let data: Vec<f32> = (0..rows*cols).map(|_| rand::random::<f32>()).collect();
@@ -37,6 +39,9 @@ impl Tensor2D {
         
     }
 
+    //funcion para imprimir la matriz
+    //imprime la matriz en formato de tabla
+
     pub fn print_matrix(&self){
         let lenght = self.rows * self.cols;
 
@@ -48,6 +53,9 @@ impl Tensor2D {
 
         }
     }
+
+    //funcion para transponer matrices
+    //luego la voy a utilizar para calcular la transpuesta de la matriz K 
 
     pub fn transpose(&self) -> Tensor2D {
 
