@@ -4,6 +4,8 @@
 //porqeu el vector guarda en heap de manera fragmentada (cada fila en un lugar distinto de memoria)
 //En cambio generando el struct Tensor2D, se guarda en el heap de manera contigua (todas las filas juntas)
 
+use std::clone;
+
 pub struct Tensor2D {
  rows: usize,
  cols: usize,
@@ -29,19 +31,37 @@ impl Tensor2D {
             data,            
         }
     }
+
+    pub fn get(&self, row: usize, col: usize) -> f32 {
+        self.data[row * self.cols + col]
+        
+    }
+
     pub fn print_matrix(&self){
         let lenght = self.rows * self.cols;
 
         for i  in 0..lenght{
-            if i%&self.cols == 0 {
+           print!("{} ", self.data[i] );
+            if (i+1) % self.cols == 0 {
                 println!("");
-                print!(" {} ",&self.data[i])}
-            else{
-                print!(" {} ", &self.data[i])
             }
 
         }
     }
+
+    pub fn transpose(&self) -> Tensor2D {
+
+        let mut  transposed_tensor2_d: Tensor2D = Tensor2D::new(self.cols, self.rows);
+
+       for r in 0..self.rows{
+        for c in 0..self.cols{
+            let index_dest: usize = c * self.rows + r;
+
+            transposed_tensor2_d.data[index_dest] = self.get(r, c)
+        }
+    }
+    return  transposed_tensor2_d;
+}
 }
 
 
