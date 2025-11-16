@@ -1,20 +1,23 @@
-//implemento funcion para transponer matrices
-//luego la voy a utilizar para calcular la transpuesta de la matriz K 
-//para el attention.
-// pub fn transpose(matrix: &Vec<Vec<f32>>) -> Vec<Vec<f32>> {
-
-//     let row: usize = matrix.len();
-//     let col: usize = matrix[0].len();
+use crate::utils::Tensor2D;
 
 
-//     let mut transposed_matrix: Vec<Vec<f32>> = vec![vec![0.0; row]; col];
+pub fn scale_dot_product(query: &Tensor2D, key: &Tensor2D, values: &Tensor2D) -> Tensor2D {
 
 
-//         for i in 0..col{
-//             for j in 0..row{
-//                 transposed_matrix[i][j] = matrix[j][i];
-//             }
-//         }
-//         transposed_matrix
-// }
+    //primero calculo el producto punto entre query y key
+    let mut dot_product = query.matmul(&key.transpose());
+    println!("_____q dot k_____");
+    dot_product.print_matrix();
+    //obtengo el escalar 
+    let scalar = 1.0/(query.get_cols() as f32).sqrt();
+    println!(" obtengo scalar: {} ",scalar);
+    //multiplico por el escalar y aplico softmax
+    dot_product.mul_scalar(scalar);
+    println!("_____soft_____");
+    dot_product.print_matrix();
 
+    //aplico softmax
+
+    dot_product.softmax();
+    dot_product
+}

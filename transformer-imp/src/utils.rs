@@ -4,7 +4,8 @@
 //porqeu el vector guarda en heap de manera fragmentada (cada fila en un lugar distinto de memoria)
 //En cambio generando el struct Tensor2D, se guarda en el heap de manera contigua (todas las filas juntas)
 
-use std::clone;
+use std::{ f32::NEG_INFINITY};
+
 
 pub struct Tensor2D {
  rows: usize,
@@ -39,6 +40,10 @@ impl Tensor2D {
         
     }
 
+    pub fn get_cols(&self) -> usize {
+        self.cols
+        }
+
     //funcion para imprimir la matriz
     //imprime la matriz en formato de tabla
 
@@ -70,6 +75,7 @@ impl Tensor2D {
     return  transposed_tensor2_d;   
 }
 
+//funcion de multiplicacion de matrices
 pub fn matmul(&self, other: &Tensor2D) -> Tensor2D {
 
         if self.cols != other.rows {
@@ -87,5 +93,44 @@ pub fn matmul(&self, other: &Tensor2D) -> Tensor2D {
     }
     return result;
 }
+
+//multiplicacion de una matriz por un escalar
+pub fn mul_scalar(&mut self, scalar: f32){
+    for i in 0..self.cols*self.rows{
+        self.data[i] = self.data[i] * scalar;
+        
+    }
 }
+
+//Softmax que se aplica por fila
+pub fn softmax(&mut self) {
+    
+    //recorro fila 
+    for r in 0..self.rows{
+
+        //me quedo la fila
+        let start = r * self.cols;
+        let end = start + self.cols;
+
+        let row_slice = &self.data[start..end];
+        let max_val = row_slice.iter().cloned().fold(f32::NEG_INFINITY, f32::max);
+
+        //calculo exp
+
+        let mut sum_exp = 0.0;
+
+        for i in start..end{
+            let e = (self.data[i] -max_val).exp();
+            self.data[i] = e;
+            sum_exp +=  e;
+        }
+
+        for i in start..end{
+
+            self.data[i] /= sum_exp;
+    }
+    }
+}
+}
+
 
