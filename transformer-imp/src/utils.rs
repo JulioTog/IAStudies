@@ -56,7 +56,6 @@ impl Tensor2D {
 
     //funcion para transponer matrices
     //luego la voy a utilizar para calcular la transpuesta de la matriz K 
-
     pub fn transpose(&self) -> Tensor2D {
 
         let mut  transposed_tensor2_d: Tensor2D = Tensor2D::new(self.cols, self.rows);
@@ -68,9 +67,25 @@ impl Tensor2D {
             transposed_tensor2_d.data[index_dest] = self.get(r, c)
         }
     }
-    return  transposed_tensor2_d;
-}
+    return  transposed_tensor2_d;   
 }
 
+pub fn matmul(&self, other: &Tensor2D) -> Tensor2D {
 
+        if self.cols != other.rows {
+            panic!("Dimencion incompatibles para la multiplicacion de matrices");
+        }
+        let mut result = Tensor2D::new(self.rows, other.cols);
+
+        for i in 0..self.rows{
+            for j in 0..other.cols{
+
+                for k in 0..self.cols{
+                    result.data[i * other.cols + j] += self.get(i,k) * other.get(j,k)
+                }
+        }
+    }
+    return result;
+}
+}
 

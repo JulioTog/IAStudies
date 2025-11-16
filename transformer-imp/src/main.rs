@@ -10,10 +10,12 @@ fn main() {
    const COLS: usize = 4;
    //Se define la matriz a transponer.
    let matrix: Tensor2D = Tensor2D::new_rand(ROWS,COLS);
+   let matrix2: Tensor2D = Tensor2D::new_rand(COLS,2);
    matrix.print_matrix();
    println!("_____________");
-
-   let transposed_matrix = matrix.transpose();
-   transposed_matrix.print_matrix();
+   matrix2.print_matrix();
+   let matmul_matrix = matrix.matmul(&matrix2);
+   println!("_____________");
+   matmul_matrix.print_matrix();
    
 }
