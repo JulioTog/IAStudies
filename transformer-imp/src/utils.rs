@@ -6,6 +6,8 @@
 
 use std::{ f32::NEG_INFINITY};
 
+use crate::attention::scale_dot_product;
+
 
 pub struct Tensor2D {
  rows: usize,
@@ -35,6 +37,15 @@ impl Tensor2D {
         }
     }
 
+    pub fn new_from_vec(rows: usize, cols: usize, data: Vec<f32>) -> Tensor2D {
+
+        Self {
+            rows,
+            cols,
+            data,            
+            }
+        }
+
     pub fn get(&self, row: usize, col: usize) -> f32 {
         self.data[row * self.cols + col]
         
@@ -42,6 +53,18 @@ impl Tensor2D {
 
     pub fn get_cols(&self) -> usize {
         self.cols
+        }
+    
+    pub fn get_rows(&self) -> usize {
+        self.cols
+        }
+
+    pub fn data_len(&self) -> usize {
+        self.data.len()
+        }
+
+    pub fn get_data(&self) -> &Vec<f32> {
+        &self.data
         }
 
     //funcion para imprimir la matriz
@@ -87,7 +110,7 @@ pub fn matmul(&self, other: &Tensor2D) -> Tensor2D {
             for j in 0..other.cols{
 
                 for k in 0..self.cols{
-                    result.data[i * other.cols + j] += self.get(i,k) * other.get(j,k)
+                    result.data[i * other.cols + j] += self.get(i,k) * other.get(k,j)
                 }
         }
     }
@@ -105,7 +128,10 @@ pub fn mul_scalar(&mut self, scalar: f32){
 //Softmax que se aplica por fila
 pub fn softmax(&mut self) {
     
-    //recorro fila 
+    //recorro fila por fila para aplicar el softmax
+    //primero obtengo el maximo de la fila para estabilizar la exponencial
+    //luego calculo la exponencial de cada elemento y la divido por la suma de las exp
+
     for r in 0..self.rows{
 
         //me quedo la fila
